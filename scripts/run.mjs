@@ -3,7 +3,7 @@
 //   npm test sales             one module = one folder in tests/ (login, sales, store, ...)
 //   npm test sales warehouse   several modules at once
 //   npm test picking           one test: part of its file name
-//   mode (optional): headless (default), headed, demo
+//   mode (optional): headed (default, the browser is visible), headless, demo
 // A new folder in tests/ is a new module right away: nothing to add here or in package.json.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, rmSync } from 'node:fs';
@@ -11,7 +11,7 @@ import { createRequire } from 'node:module';
 
 const MODES = ['headless', 'headed', 'demo'];
 const args = process.argv.slice(2);
-const mode = args.find((arg) => MODES.includes(arg)) || 'headless';
+const mode = args.find((arg) => MODES.includes(arg)) || 'headed';
 // Words starting with "-" (e.g. --list) go to Playwright as they are
 const flags = args.filter((arg) => arg.startsWith('-'));
 const names = args.filter((arg) => !MODES.includes(arg) && !arg.startsWith('-'));
@@ -19,6 +19,7 @@ const names = args.filter((arg) => !MODES.includes(arg) && !arg.startsWith('-'))
 const filters = names.map((name) => (existsSync(`tests/${name}`) ? `tests/${name}/` : name));
 
 const playwrightArgs = [...filters, ...flags];
+// The browser is visible unless the mode is headless (e.g. on a CI server without a screen)
 if (mode !== 'headless') playwrightArgs.push('--headed');
 
 // RUN_TARGET only labels the Allure report (playwright.config.js): all, jubelio or store

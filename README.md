@@ -47,8 +47,8 @@ Rumusnya: **`npm test [modul] [mode]`**. Modul dan mode boleh dikosongkan.
 
 | Perintah | Artinya |
 |----------|---------|
-| `npm test` | semua modul, browser tidak kelihatan |
-| `npm test headed` | semua modul, browser kelihatan |
+| `npm test` | semua modul, browser kelihatan |
+| `npm test headless` | semua modul, browser tidak kelihatan (lebih cepat; buat CI/Jenkins) |
 | `npm test store` | modul `store` saja |
 | `npm test store demo` | modul `store`, mode demo |
 | `npm test sales store` | beberapa modul sekaligus |
@@ -68,8 +68,8 @@ Setiap modul (kecuali `login`) otomatis login dulu. Kalau `STORE_EMAIL` / `STORE
 
 | Mode | Artinya |
 |------|---------|
-| *(kosong)* | browser tidak kelihatan |
-| `headed` | browser kelihatan |
+| *(kosong)* | browser kelihatan |
+| `headless` | browser tidak kelihatan, lebih cepat (buat CI/Jenkins, atau run sambil kerja yang lain) |
 | `demo` | browser kelihatan + jeda 1 detik tiap aksi + kotak merah di elemen yang dipakai + hasil tiap test ditahan 3 detik |
 
 ```bash
