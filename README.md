@@ -104,6 +104,7 @@ utils/
   action-highlighter.js  kotak merah (mode demo)
   env.js                 baca data test dari .env
   report-helper.js       attachScreenshot: tempel screenshot ke laporan
+  bundle-cache.js        file aplikasi Jubelio di-download sekali per run, pelacak iklan diblok (supaya halaman bisa selesai loading)
   store-env.js           baca data test Jubelio Store dari .env
   store-state.js         oper data antar test Jubelio Store (link toko, nama produk)
 allure-results/  (otomatis) catatan hasil run untuk laporan Allure
