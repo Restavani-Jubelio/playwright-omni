@@ -1,5 +1,10 @@
 const { defineConfig, devices } = require('@playwright/test');
 require('dotenv').config();
+const { storeEnv } = require('./utils/store-env');
+
+// What this run covers, set by scripts/run.mjs: all (default), jubelio or store. Only labels the Allure report.
+const runTarget = process.env.RUN_TARGET || 'all';
+const jubelioUrl = process.env.BASE_URL || 'https://v2.jubelio.com';
 
 module.exports = defineConfig({
   testDir: './tests',
@@ -19,8 +24,8 @@ module.exports = defineConfig({
       detail: false,
       suiteTitle: false,
       environmentInfo: {
-        Application: 'Jubelio',
-        URL: process.env.BASE_URL || 'https://v2.jubelio.com',
+        Application: { all: 'Jubelio + Jubelio Store', jubelio: 'Jubelio', store: 'Jubelio Store' }[runTarget],
+        URL: { all: `${jubelioUrl}, ${storeEnv.url}`, jubelio: jubelioUrl, store: storeEnv.url }[runTarget],
         Browser: 'Chromium',
       },
     }],
@@ -44,8 +49,17 @@ module.exports = defineConfig({
     {
       name: 'chromium',
       testMatch: /.*\.spec\.js/,
+      testIgnore: /tests[\\/]store[\\/]/,
       dependencies: ['setup'],
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
+    },
+    // Jubelio Store: another website, so it has its own link, account and login session
+    { name: 'store-setup', testMatch: /store\.setup\.js/, use: { baseURL: storeEnv.url, storageState: { cookies: [], origins: [] } } },
+    {
+      name: 'store',
+      testMatch: /tests[\\/]store[\\/].*\.spec\.js/,
+      dependencies: ['store-setup'],
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 }, baseURL: storeEnv.url, storageState: '.auth/store.json' },
     },
   ],
 });

@@ -1,5 +1,5 @@
 // Draws a red dashed outline around the element the test is about to use, so a headed run is easy to follow.
-// Only active with HIGHLIGHT=1 (e.g. `npm run test:demo`); normal runs skip it to stay fast.
+// Only active with HIGHLIGHT=1 (e.g. `npm test demo`); normal runs skip it to stay fast.
 
 const HIGHLIGHT_ENABLED = process.env.HIGHLIGHT === '1';
 
